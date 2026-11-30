@@ -3,7 +3,13 @@ import { H1 } from 'app/components/Typography'
 import { TestimonialFilters } from 'app/(site)/testimonials/TestimonialFilters'
 import { TestimonialsSection } from 'app/(site)/testimonials/TestimonialsSection'
 import { testimonials } from 'app/(site)/testimonials/data'
+import type { Metadata } from 'next'
 import React from 'react'
+
+// The `?key=` filters show a subset of this page, not pages of their own.
+export const metadata: Metadata = {
+  alternates: { canonical: '/testimonials' },
+}
 
 interface TestimonialsPageProps {
   searchParams: { key?: string | string[] }

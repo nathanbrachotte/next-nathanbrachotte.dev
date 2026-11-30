@@ -1,3 +1,8 @@
+// The apex domain redirects to www, so www is the only host that answers 200.
+// Every URL handed to a crawler (sitemap, canonical, Open Graph, JSON-LD) is
+// built from this.
+export const SITE_URL = 'https://www.nathanbrachotte.dev'
+
 export const TESTIMONIAL_TYPE = {
   CLIENT: 'clients',
   LEAD: 'leads',

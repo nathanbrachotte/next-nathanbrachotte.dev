@@ -18,9 +18,10 @@ import { Button } from '@/components/ui/button'
 import { SimpleAnalyticsIcon } from 'icons/SimpleAnalytics'
 import { GithubIcon } from 'icons/Github'
 import { ShinyButton } from 'app/components/ShinyButton'
+import { SITE_URL } from 'app/constants'
 
 const findProject = (slug: string) => {
-  return allProjects.find((post) => post.slug.includes(slug))
+  return allProjects.find((post) => post.slug === `projects/${slug}`)
 }
 
 export async function generateMetadata({
@@ -43,12 +44,13 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/${slug}` },
     openGraph: {
       title,
       description,
       type: 'article',
       publishedTime,
-      url: `https://nathanbrachotte.dev/blog/${slug}`,
+      url: `${SITE_URL}/${slug}`,
     },
     twitter: {
       card: 'summary_large_image',

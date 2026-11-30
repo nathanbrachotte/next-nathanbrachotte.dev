@@ -7,6 +7,8 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'N8 - Projects',
   description: "Some of my side projects and apps I've worked on",
+  // The `?tool=` filter shows a subset of this page, not a page of its own.
+  alternates: { canonical: '/projects' },
 }
 
 interface ProjectsPageProps {

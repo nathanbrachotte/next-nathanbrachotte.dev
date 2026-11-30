@@ -1,6 +1,17 @@
 const { get } = require('@vercel/edge-config')
 const { withContentlayer } = require('next-contentlayer')
 
+// Vercel also serves the whole site on the project's own vercel.app address.
+// Search engines found that copy and listed it next to the real domain, so it
+// answers with a permanent redirect. Preview deployments use other hosts and
+// are not touched. Same host as SITE_URL in app/constants.ts.
+const vercelHostRedirect = {
+  source: '/:path*',
+  has: [{ type: 'host', value: 'next-nathanbrachotte-dev.vercel.app' }],
+  destination: 'https://www.nathanbrachotte.dev/:path*',
+  permanent: true,
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   logging: {
@@ -19,12 +30,15 @@ const nextConfig = {
       },
     ],
   },
-  redirects() {
+  async redirects() {
+    // Throws right away when no Edge Config is connected (local builds).
+    let fromEdgeConfig
     try {
-      return get('redirects')
+      fromEdgeConfig = get('redirects')
     } catch {
-      return []
+      fromEdgeConfig = []
     }
+    return [vercelHostRedirect, ...((await fromEdgeConfig) ?? [])]
   },
   headers() {
     return [

@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { SITE_URL } from 'app/constants'
 import './globals.css'
 
 const graphik = localFont({
@@ -21,7 +22,12 @@ const graphik = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nathanbrachotte.dev'),
+  metadataBase: new URL(SITE_URL),
+  // Relative, so each page resolves it against its own path. Routes rendered
+  // on demand set their own: Next 14.0 leaves the query string in that path.
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'Nathan Brachotte',
     template: '%s | Nathan Brachotte',
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Nathan Brachotte',
     description: 'Senior Software Engineer',
-    url: 'https://nathanbrachotte.dev',
+    url: './',
     siteName: 'Nathan Brachotte',
     locale: 'en-US',
     type: 'website',

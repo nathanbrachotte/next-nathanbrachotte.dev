@@ -4,12 +4,11 @@ import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { transformerCopyButton } from '@rehype-pretty/transformers'
+import { SITE_URL } from './app/constants'
 
 // Every content type lives under a folder that matches its route, so
 // `flattenedPath` is already the full path ("blog/my-post", "projects/klarna").
 // Prefixing it again is what pointed every post's structured data at a 404.
-const SITE_URL = 'https://nathanbrachotte.dev'
-
 const pageUrl = (doc) => `${SITE_URL}/${doc._raw.flattenedPath}`
 
 const ogImage = (doc) =>

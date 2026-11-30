@@ -1,20 +1,22 @@
+import { SITE_URL } from 'app/constants'
 import { routes as allRoutes } from 'app/routes'
 import { allProjects } from 'contentlayer/generated'
 import { releasedBlogs } from 'helpers/posts'
 
 export default async function sitemap() {
   const blogs = releasedBlogs.map((post) => ({
-    url: `https://nathanbrachotte.dev/${post.slug}`,
+    url: `${SITE_URL}/${post.slug}`,
     lastModified: post.publishedAt,
   }))
 
   const projects = allProjects.map((post) => ({
-    url: `https://nathanbrachotte.dev/${post.slug}`,
+    url: `${SITE_URL}/${post.slug}`,
     lastModified: post.publishedAt,
   }))
 
-  const routes = ['', ...Object.keys(allRoutes)].map((route) => ({
-    url: `https://nathanbrachotte.dev${route}`,
+  // `allRoutes` already holds '/', so the home page needs no entry of its own.
+  const routes = Object.keys(allRoutes).map((route) => ({
+    url: `${SITE_URL}${route}`,
     lastModified: new Date().toISOString().split('T')[0],
   }))
 

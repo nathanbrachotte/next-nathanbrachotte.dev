@@ -17,9 +17,12 @@ import { Button } from '@/components/ui/button'
 import { MediumIcon } from 'icons/Medium'
 import Link from 'next/link'
 import { DownloadMarkdownButton } from 'app/components/DownloadMarkdownButton'
+import { SITE_URL } from 'app/constants'
 
+// Exact match. A substring match served the 2025 post at /blog/tools-i-use
+// and answered 200 for any fragment of a slug.
 const findBlogPost = (slug: string) => {
-  return releasedBlogs.find((post) => post.slug.includes(slug))
+  return releasedBlogs.find((post) => post.slug === `blog/${slug}`)
 }
 
 export async function generateMetadata({
@@ -41,7 +44,7 @@ export async function generateMetadata({
 
   const coverFallback = image ? image.replace('cover.webp', 'cover.jpg') : ''
 
-  const dynamicOGImage = `https://nathanbrachotte.dev/og?${new URLSearchParams({
+  const dynamicOGImage = `${SITE_URL}/og?${new URLSearchParams({
     title: title,
     // description: description,
     ...(image && { image: coverFallback }),
@@ -50,12 +53,13 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/${slug}` },
     openGraph: {
       title,
       description,
       type: 'article',
       publishedTime,
-      url: `https://nathanbrachotte.dev/${slug}`,
+      url: `${SITE_URL}/${slug}`,
       ...(image && {
         images: [dynamicOGImage],
       }),
