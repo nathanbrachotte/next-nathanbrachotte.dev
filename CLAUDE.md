@@ -48,7 +48,7 @@ Each content type has predefined schemas with computed fields for SEO, structure
 - Gradient color system with predefined brand colors
 - Mobile-first responsive design approach
 
-### Code Style (from .cursorrules)
+### Code Style
 - TypeScript for all code; prefer interfaces over types
 - Functional and declarative programming patterns
 - Use descriptive variable names with auxiliary verbs
