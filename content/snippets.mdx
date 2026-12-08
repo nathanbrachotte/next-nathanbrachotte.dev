@@ -50,6 +50,20 @@ it('add - returns sum', () => {
 - Default to use the early return pattern. Avoid nesting. If nesting becomes necessary, create a small function instead.
 - Default to immutable values to avoid side effects. Create new objects instead of mutating existing ones.
 
+```typescript
+// ❌ Bad: mutating after declaration (TS error: 'where' does not exist on type)
+const query = { include: { post: true } }
+if (postIds.length > 0) {
+  query.where = { postId: { in: postIds } }
+}
+
+// ✅ Good: build the final value in one go
+const query = {
+  include: { post: true },
+  ...(postIds.length > 0 && { where: { postId: { in: postIds } } }),
+}
+```
+
 ## Tech Debt
 
 - Follow the boy scout rule: refactor as you go when you see improvements. At least add a TODO if you don't.
@@ -154,6 +168,18 @@ export function useHistory(options: UseHistoryOptions = {}) {
   - If it gets too complex use `unknown` type and flag to fix it to me with a FIXME comment.
 - Build helper functions for common type operations
 - If you encounter type errors, fix them properly with type guards, validation, or proper type definitions - never cast
+- NEVER use the non-null assertion `!`. Use `invariant` from [tiny-invariant](https://github.com/alexreardon/tiny-invariant): it throws a clear error and narrows the type
+
+```ts
+// ❌ Bad: lies to TypeScript if the query changes later
+const titles = usersWithPost.map((user) => user.post!.title)
+
+// ✅ Good: narrows and fails loudly
+const titles = usersWithPost.map((user) => {
+  invariant(user.post, 'Found user without a post')
+  return user.post.title
+})
+```
 
 ```ts
 // ❌ Bad
@@ -531,6 +557,24 @@ export const BooleanFilter = <T,>(x: T): x is ValidValue<T> => Boolean(x)
 export type UnwrapPromise<T> = T extends Promise<infer U> ? U : T
 ```
 
+#### Assertion Functions
+
+```ts
+/**
+ * Narrows a value to non-nullable for the rest of the scope
+ * @example
+ * const user = users.find((u) => u.id === id)
+ * assertIsDefined(user)
+ * user.name
+ *   ^? User, not User | undefined
+ */
+export function assertIsDefined<T>(val: T): asserts val is NonNullable<T> {
+  if (val === undefined || val === null) {
+    throw new Error(`Expected value to be defined, received ${val}`)
+  }
+}
+```
+
 ## String Utilities
 
 #### Capitalize First Character
@@ -777,4 +821,16 @@ git config --global alias.gpfixup '!sh -c '\''git commit --fixup="$(git log --on
 
 ```bash
 git config --global alias.undo 'reset --soft HEAD~1'
+```
+
+## Google Search Operators
+
+```bash
+"exact phrase"      # exact match
+A AND B             # results that match both
+site:example.com    # search only one site
+-jquery             # exclude a term
+after:2020          # only results after 2020
+2013..2015          # number or date range
+filetype:pdf        # specific file type
 ```
