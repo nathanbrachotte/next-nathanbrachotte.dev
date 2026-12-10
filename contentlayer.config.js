@@ -134,6 +134,16 @@ export const Project = defineDocumentType(() => ({
       type: 'string',
       required: true,
     },
+    // When work on the project began and, once it ended, when. Both are rough,
+    // so they are written as 'YYYY-MM', or 'YYYY' when the month isn't known.
+    // `publishedAt` is when the write-up went on this site, which can be later.
+    startedAt: {
+      type: 'string',
+      required: true,
+    },
+    stoppedAt: {
+      type: 'string',
+    },
     summary: {
       type: 'string',
       required: true,

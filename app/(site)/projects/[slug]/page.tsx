@@ -13,7 +13,7 @@ import { AppStoreIcon } from 'icons/AppStore'
 import { PlayStoreIcon } from 'icons/PlayStore'
 import Link from 'next/link'
 import { twMerge } from 'tailwind-merge'
-import { getDateWithDistance } from 'helpers/dates'
+import { ProjectDates } from 'app/(site)/projects/ProjectDates'
 import { Button } from '@/components/ui/button'
 import { SimpleAnalyticsIcon } from 'icons/SimpleAnalytics'
 import { GithubIcon } from 'icons/Github'
@@ -122,9 +122,12 @@ export default async function Project({ params }) {
                 className="hidden sm:flex"
               />
             </div>
-            <p className="text-sm text-neutral-400">
-              Started in {getDateWithDistance(post.publishedAt)}
-            </p>
+            <ProjectDates
+              startedAt={post.startedAt}
+              stoppedAt={post.stoppedAt}
+              status={post.status}
+              className="mt-1"
+            />
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">

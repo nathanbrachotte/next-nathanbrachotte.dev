@@ -1,6 +1,7 @@
 import { H2 } from 'app/components/Typography'
 import { ProjectLogo } from 'app/(site)/projects/[slug]/ProjectLogo'
 import { ProjectBadges } from 'app/(site)/projects/[slug]/ProjectBadges'
+import { ProjectDates } from 'app/(site)/projects/ProjectDates'
 import clsx from 'clsx'
 import { type Project } from 'contentlayer/generated'
 import { SimpleAnalyticsIcon } from 'icons/SimpleAnalytics'
@@ -19,6 +20,8 @@ export function ProjectCard({
     slug,
     analytics,
     status,
+    startedAt,
+    stoppedAt,
     isOpenSource,
     projectType,
   },
@@ -75,7 +78,15 @@ export function ProjectCard({
                 <SimpleAnalyticsIcon className="h-6 w-6" />
               ) : null}
             </div>
-            <H2 className="mt-2 text-xl font-bold tracking-tighter">{title}</H2>
+            <H2 className="mt-2 pb-1 text-xl font-bold tracking-tighter">
+              {title}
+            </H2>
+            <ProjectDates
+              startedAt={startedAt}
+              stoppedAt={stoppedAt}
+              status={status}
+              className="mb-3"
+            />
             <p className="font-md text-slate-300">{summary}</p>
             <ProjectBadges
               status={status}

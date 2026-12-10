@@ -1,9 +1,14 @@
 import clsx from 'clsx'
 import Link from 'next/link'
+import {
+  getProjectsHref,
+  type ProjectFilterState,
+} from 'app/(site)/projects/filters'
 
 interface ToolFilterProps {
   tools: { name: string; count: number }[]
-  selectedTool?: string
+  // The selected tool, plus the status and sort to keep when switching tool
+  filters: ProjectFilterState
 }
 
 // Badge keys that don't read well as-is
@@ -21,20 +26,20 @@ export function getToolLabel(tool: string) {
   return toolLabels[tool] ?? tool
 }
 
-export function ToolFilter({ tools, selectedTool }: ToolFilterProps) {
+export function ToolFilter({ tools, filters }: ToolFilterProps) {
   return (
-    <nav
-      aria-label="Filter projects by tool"
-      className="mt-6 flex flex-wrap gap-2"
-    >
-      <FilterChip href="/projects" isSelected={selectedTool == null}>
+    <nav aria-label="Filter projects by tool" className="flex flex-wrap gap-2">
+      <FilterChip
+        href={getProjectsHref({ ...filters, tool: undefined })}
+        isSelected={filters.tool == null}
+      >
         All
       </FilterChip>
       {tools.map(({ name, count }) => (
         <FilterChip
           key={name}
-          href={`/projects?tool=${encodeURIComponent(name)}`}
-          isSelected={selectedTool === name}
+          href={getProjectsHref({ ...filters, tool: name })}
+          isSelected={filters.tool === name}
         >
           {getToolLabel(name)}
           <span className="ml-1 text-slate-400">{count}</span>

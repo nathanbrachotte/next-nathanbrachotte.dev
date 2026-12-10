@@ -2,6 +2,7 @@ import { Badges } from 'app/components/Badges'
 import { GradientLink } from 'app/components/GradientLink'
 import { H1, H2, H3 } from 'app/components/Typography'
 import { ProjectCard } from 'app/(site)/projects/ProjectCard'
+import { compareProjectsByStart } from 'app/(site)/projects/filters'
 import { allProjects } from 'contentlayer/generated'
 import { releasedBlogs } from 'helpers/posts'
 import Image from 'next/image'
@@ -141,12 +142,8 @@ export default async function Page() {
                 project.isSideProject &&
                 (project.status === 'live' || project.status === 'wip'),
             )
-            .sort((a, b) => {
-              if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
-                return -1
-              }
-              return 1
-            })
+            // Newest first
+            .sort((a, b) => compareProjectsByStart(b, a))
             .map((project, index) => (
               <ProjectCard key={project.slug} project={project} index={index} />
             ))}
